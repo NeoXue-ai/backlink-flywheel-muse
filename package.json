@@ -1,0 +1,38 @@
+{
+  "name": "backlink-flywheel-muse",
+  "version": "1.0.0",
+  "description": "Cloudflare Workers + D1 + Streamable HTTP MCP hub orchestrating multiple Muse AI browser agents for automated backlink mining, spam cleaning, dofollow verification, and rate-limited backlink submission.",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/NeoXue-ai/backlink-flywheel-muse.git"
+  },
+  "keywords": [
+    "muse",
+    "mcp",
+    "seo",
+    "backlinks",
+    "cloudflare-workers",
+    "d1",
+    "automation"
+  ],
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "cf-typegen": "wrangler types",
+    "db:migrate:local": "wrangler d1 migrations apply backlink-flywheel-db --local -y",
+    "db:migrate:remote": "wrangler d1 migrations apply backlink-flywheel-db --remote -y",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test tests/security.unit.mjs tests/d1-writes.unit.mjs tests/dofollow.unit.mjs tests/hub.e2e.mjs tests/submitter.e2e.mjs"
+  },
+  "dependencies": {
+    "hono": "^4.7.6",
+    "tldts": "^7.0.5"
+  },
+  "devDependencies": {
+    "typescript": "^5.8.3",
+    "wrangler": "^4.12.0"
+  }
+}

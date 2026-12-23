@@ -1,0 +1,9 @@
+node_modules/
+.wrangler/
+.dev.vars
+*.local.json
+wrangler.jsonc
+docs/superpowers/
+dist/
+.DS_Store
+*.log

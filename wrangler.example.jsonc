@@ -1,0 +1,43 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "backlink-flywheel-muse",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-15",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": {
+    "enabled": true,
+    "logs": {
+      "enabled": true,
+      "head_sampling_rate": 1
+    },
+    "traces": {
+      "enabled": true,
+      "head_sampling_rate": 0.05
+    }
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "backlink-flywheel-db",
+      "database_id": "REPLACE_WITH_YOUR_D1_DATABASE_ID",
+      "migrations_dir": "migrations"
+    }
+  ],
+  // Optional: bind a custom domain on your Cloudflare zone
+  // "routes": [
+  //   {
+  //     "pattern": "hub.example.com",
+  //     "custom_domain": true
+  //   }
+  // ],
+  "triggers": {
+    "crons": ["0 */6 * * *"]
+  },
+  "vars": {
+    "DEFAULT_LEASE_MINUTES": "20",
+    "DEFAULT_SUBMISSION_LEASE_MINUTES": "30",
+    "DEFAULT_CHECK_INTERVAL_HOURS": "24",
+    "DEFAULT_SEED_BATCH_SIZE": "5",
+    "MAX_AUTO_DIRECTORIES": "200"
+  }
+}
